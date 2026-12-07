@@ -5,6 +5,27 @@ import { X } from "lucide-react";
 import { Ticket, TicketPayload } from "@/types/care";
 import { INTENT_OPTIONS } from "@/lib/seedData";
 
+function getSaveErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+
+  if (typeof error === "object" && error !== null && "message" in error) {
+    const message =
+      typeof error.message === "string" ? error.message : "Gagal menyimpan tiket.";
+    const code =
+      "code" in error && typeof error.code === "string"
+        ? ` (${error.code})`
+        : "";
+    const details =
+      "details" in error && typeof error.details === "string"
+        ? ` ${error.details}`
+        : "";
+
+    return `${message}${code}${details}`;
+  }
+
+  return "Gagal menyimpan tiket.";
+}
+
 interface TicketModalProps {
   editing: Ticket | null;
   defaultHandler: string;
@@ -59,7 +80,7 @@ export default function TicketModal({
       );
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal menyimpan tiket.");
+      setError(getSaveErrorMessage(err));
     } finally {
       setSaving(false);
     }
