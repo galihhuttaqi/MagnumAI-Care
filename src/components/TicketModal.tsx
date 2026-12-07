@@ -6,8 +6,6 @@ import { Ticket, TicketPayload } from "@/types/care";
 import { INTENT_OPTIONS } from "@/lib/seedData";
 
 function getSaveErrorMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
-
   if (typeof error === "object" && error !== null && "message" in error) {
     const message =
       typeof error.message === "string" ? error.message : "Gagal menyimpan tiket.";
@@ -19,9 +17,15 @@ function getSaveErrorMessage(error: unknown): string {
       "details" in error && typeof error.details === "string"
         ? ` ${error.details}`
         : "";
+    const hint =
+      "hint" in error && typeof error.hint === "string" && error.hint
+        ? ` Hint: ${error.hint}`
+        : "";
 
-    return `${message}${code}${details}`;
+    return `${message}${code}${details}${hint}`;
   }
+
+  if (error instanceof Error) return error.message;
 
   return "Gagal menyimpan tiket.";
 }
