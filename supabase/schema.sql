@@ -139,6 +139,8 @@ drop policy if exists "Only manager can delete tickets" on public.tickets;
 create policy "Only manager can delete tickets"
   on public.tickets for delete to authenticated using (public.is_manager());
 
+grant select, insert, update, delete on table public.tickets to authenticated;
+
 -- Knowledge Base (Manager & Agent: Select/Insert/Update | ONLY Manager: Delete)
 drop policy if exists "Authenticated can view kb" on public.knowledge_base;
 create policy "Authenticated can view kb"
