@@ -67,9 +67,9 @@ export default function TicketModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-[#111919] border border-[#1f2e2d] rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden my-auto">
-        <div className="px-5 py-4 border-b border-[#1f2e2d] flex items-center justify-between">
-          <h3 className="text-base font-bold text-zinc-50">
+      <div className="bg-[#111919] border border-[#1f2e2d] rounded-2xl w-full max-w-2xl max-h-[calc(100vh-2rem)] shadow-2xl overflow-hidden my-auto flex flex-col">
+        <div className="shrink-0 px-5 py-4 border-b border-[#1f2e2d] flex items-center justify-between gap-3">
+          <h3 className="text-base font-bold text-zinc-50 min-w-0 truncate">
             {editing
               ? `Edit / Balas Tiket ${editing.ticketCode}`
               : "Buat Tiket Pelanggan Baru"}
@@ -84,7 +84,7 @@ export default function TicketModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-5 space-y-3.5 overflow-y-auto">
           {error && (
             <div className="rounded-xl px-3 py-2 text-xs bg-red-500/10 border border-red-500/30 text-red-300">
               {error}
@@ -229,18 +229,18 @@ export default function TicketModal({
             />
           </div>
 
-          <div className="pt-3 border-t border-[#1f2e2d] flex justify-end gap-2">
+          <div className="sticky bottom-[-1.25rem] z-10 -mx-5 -mb-5 mt-1 px-5 py-3 border-t border-[#1f2e2d] bg-[#111919] flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-full text-xs font-medium bg-[#182424] border border-[#1f2e2d] text-zinc-200 hover:bg-[#1f3030] cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 rounded-full text-xs font-medium bg-[#182424] border border-[#1f2e2d] text-zinc-200 hover:bg-[#1f3030] cursor-pointer"
             >
               Batal
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-full text-xs font-semibold bg-[#0f766e] hover:bg-[#0d9488] text-white disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto px-4 py-2 rounded-full text-xs font-semibold bg-[#0f766e] hover:bg-[#0d9488] text-white disabled:opacity-50 cursor-pointer"
             >
               {saving ? "Menyimpan..." : "Simpan Tiket"}
             </button>

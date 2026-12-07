@@ -988,9 +988,9 @@ export default function MagnumAICareApp() {
               </div>
 
               {ticketView === "cards" ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
                   {filteredTickets.length === 0 ? (
-                    <div className="md:col-span-2 bg-[#111919] border border-[#1f2e2d] rounded-2xl p-8 text-center text-xs text-zinc-400">
+                    <div className="lg:col-span-2 xl:col-span-3 bg-[#111919] border border-[#1f2e2d] rounded-2xl p-8 text-center text-xs text-zinc-400">
                       Tidak ada tiket yang cocok dengan filter.
                     </div>
                   ) : (
@@ -1020,8 +1020,8 @@ export default function MagnumAICareApp() {
                           className={`bg-[#111919] border border-[#1f2e2d] border-t-4 ${stripe} rounded-2xl p-4 flex flex-col justify-between space-y-3`}
                         >
                           <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-center gap-2 min-w-0">
+                            <div className="flex flex-wrap items-start justify-between gap-2">
+                              <div className="flex items-center gap-2 min-w-0 flex-1">
                                 <span className="font-mono text-xs font-bold text-teal-400">
                                   {t.ticketCode}
                                 </span>
@@ -1035,7 +1035,7 @@ export default function MagnumAICareApp() {
                                 {t.status}
                               </span>
                             </div>
-                            <p className="text-xs sm:text-sm text-zinc-200">
+                            <p className="text-xs sm:text-sm text-zinc-200 break-words">
                               {t.subject}
                             </p>
                             <div className="flex flex-wrap gap-1.5 text-xs">
@@ -1059,7 +1059,7 @@ export default function MagnumAICareApp() {
                               &bull; {formatDateTime(t.createdAt)}
                             </div>
                           </div>
-                          <div className="pt-3 border-t border-[#1f2e2d] flex justify-end gap-2 no-print">
+                          <div className="pt-3 border-t border-[#1f2e2d] flex flex-wrap justify-end gap-2 no-print">
                             <button
                               type="button"
                               onClick={() => {
@@ -1091,7 +1091,7 @@ export default function MagnumAICareApp() {
               ) : (
                 <div className="bg-[#111919] border border-[#1f2e2d] rounded-2xl overflow-hidden">
                   <div className="overflow-x-auto">
-                    <table className="w-full text-left border-collapse min-w-[820px]">
+                    <table className="w-full text-left border-collapse table-fixed min-w-[820px]">
                       <thead>
                         <tr className="border-b border-[#1f2e2d] bg-[#0e1515] text-xs text-zinc-400">
                           <th className="py-3 px-4 font-medium">
@@ -1115,6 +1115,16 @@ export default function MagnumAICareApp() {
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#182424] text-sm">
+                        {filteredTickets.length === 0 && (
+                          <tr>
+                            <td
+                              colSpan={6}
+                              className="py-10 px-4 text-center text-xs text-zinc-400"
+                            >
+                              Tidak ada tiket yang cocok dengan filter.
+                            </td>
+                          </tr>
+                        )}
                         {filteredTickets.map((t) => (
                           <tr
                             key={t.id}
@@ -1131,8 +1141,8 @@ export default function MagnumAICareApp() {
                                 {t.channel} &bull; {formatDateTime(t.createdAt)}
                               </div>
                             </td>
-                            <td className="py-3 px-3 max-w-xs">
-                              <div className="text-xs sm:text-sm font-medium text-zinc-100">
+                            <td className="py-3 px-3 max-w-xs align-top">
+                              <div className="text-xs sm:text-sm font-medium text-zinc-100 break-words">
                                 {t.subject}
                               </div>
                               <div className="text-xs text-zinc-400">
@@ -1148,7 +1158,7 @@ export default function MagnumAICareApp() {
                             <td className="py-3 px-3 text-center text-xs font-medium text-teal-300">
                               {t.status}
                             </td>
-                            <td className="py-3 px-4 text-right whitespace-nowrap no-print">
+                            <td className="py-3 px-4 text-right whitespace-nowrap no-print align-top">
                               <button
                                 type="button"
                                 onClick={() => {
