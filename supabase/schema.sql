@@ -158,6 +158,8 @@ drop policy if exists "Only manager can delete kb" on public.knowledge_base;
 create policy "Only manager can delete kb"
   on public.knowledge_base for delete to authenticated using (public.is_manager());
 
+grant select, insert, update, delete on table public.knowledge_base to authenticated;
+
 -- ============================================================================
 -- SEED DATA AWAL — PT MAGNUM SENTOSA
 -- ============================================================================
